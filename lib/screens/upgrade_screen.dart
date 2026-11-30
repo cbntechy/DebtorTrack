@@ -280,14 +280,10 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
                   ),
                   const SizedBox(height: 15),
                   ElevatedButton(
-                    onPressed: () {
-                      // Handle upgrade action
-                      _isLoadingOffer ||
-                              _lifetimePackage == null ||
-                              _isPurchasing
-                          ? null
-                          : _purchasePro;
-                    },
+                    onPressed:
+                        _isLoadingOffer || _lifetimePackage == null || _isPurchasing
+                        ? null
+                        : _purchasePro,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: brandPurple,
