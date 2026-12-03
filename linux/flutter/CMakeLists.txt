@@ -4,7 +4,12 @@ cmake_minimum_required(VERSION 3.10)
 set(EPHEMERAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ephemeral")
 
 # Configuration provided via flutter tool.
-include(${EPHEMERAL_DIR}/generated_config.cmake)
+set(FLUTTER_GENERATED_CONFIG "${EPHEMERAL_DIR}/generated_config.cmake")
+if(NOT EXISTS "${FLUTTER_GENERATED_CONFIG}")
+  message(FATAL_ERROR
+    "Missing ${FLUTTER_GENERATED_CONFIG}. Run 'flutter pub get' from the project root, then configure the Linux build again.")
+endif()
+include("${FLUTTER_GENERATED_CONFIG}")
 
 # TODO: Move the rest of this into files in ephemeral. See
 # https://github.com/flutter/flutter/issues/57146.

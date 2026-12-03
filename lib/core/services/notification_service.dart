@@ -12,6 +12,8 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
 
+  Future<void>? _initialization;
+
   static const AndroidNotificationChannel _channel =
       AndroidNotificationChannel(
     'due_date_reminders',
@@ -20,7 +22,11 @@ class NotificationService {
     importance: Importance.high,
   );
 
-  Future<void> init() async {
+  Future<void> init() {
+    return _initialization ??= _initialize();
+  }
+
+  Future<void> _initialize() async {
     tz.initializeTimeZones();
     final deviceTimezone = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(deviceTimezone.identifier));
@@ -41,6 +47,7 @@ class NotificationService {
   }
 
   Future<bool> requestPermission() async {
+    await init();
     final androidPlugin = _notifications
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -50,6 +57,7 @@ class NotificationService {
   }
 
   Future<void> showTestNotification() async {
+    await init();
     const notificationDetails = NotificationDetails(
       android: AndroidNotificationDetails(
         'due_date_reminders',
@@ -73,7 +81,8 @@ class NotificationService {
     required String debtorName,
     required DateTime dueDate,
   }) async {
-   final now = tz.TZDateTime.now(tz.local);
+    await init();
+    final now = tz.TZDateTime.now(tz.local);
 
 final dueAtNine = tz.TZDateTime(
   tz.local,
@@ -118,5 +127,8 @@ final scheduledDate = dueAtNine.isAfter(now)
 
   }
 
-  Future<void> cancelDueDateReminder(int id) => _notifications.cancel(id: id);
+  Future<void> cancelDueDateReminder(int id) async {
+    await init();
+    await _notifications.cancel(id: id);
+  }
 }

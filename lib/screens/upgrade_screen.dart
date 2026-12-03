@@ -152,6 +152,15 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.topLeft,
+                child: BackButton(
+                  color: Colors.white,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(16.0),
@@ -281,7 +290,9 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
                   const SizedBox(height: 15),
                   ElevatedButton(
                     onPressed:
-                        _isLoadingOffer || _lifetimePackage == null || _isPurchasing
+                        _isLoadingOffer ||
+                            _lifetimePackage == null ||
+                            _isPurchasing
                         ? null
                         : _purchasePro,
                     style: ElevatedButton.styleFrom(
