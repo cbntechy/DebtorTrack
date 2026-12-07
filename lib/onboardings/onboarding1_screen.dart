@@ -70,17 +70,13 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
                   SizedBox(
                     width: double.infinity,
                     height: 300,
-                    child: Container(
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                       color: titleMediumText,
-                      ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
                       child: Image.asset(
                         'assets/images/onboardingscreen5.jpg',
                         fit: BoxFit.cover,
                       ),
-                    ),
+                    )
                   ),
 
                   SizedBox(height: 20),
