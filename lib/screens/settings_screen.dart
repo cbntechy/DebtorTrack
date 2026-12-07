@@ -14,6 +14,7 @@ import 'package:debtortrack/auth/auth_screen.dart';
 import 'package:debtortrack/screens/upgrade_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:debtortrack/screens/backup_screen.dart';
+import 'package:debtortrack/onboardings/onboarding1_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -429,6 +430,32 @@ if (!context.mounted) return;
             ),
 
             Divider(thickness: 1, color: Color.fromARGB(255, 95, 67, 153)),
+
+            ListTile(
+              title: Text(
+                "Upgrade to Pro",
+                style: ThemeData.light().textTheme.titleMedium?.copyWith(
+                  color: accentPurple,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              subtitle: Text(
+                'Unlock premium features and support our development',
+                style: ThemeData.light().textTheme.labelMedium?.copyWith(
+                  color: mutedTextColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              minVerticalPadding: 18,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Onboarding1Screen()),
+                );
+              },
+            ),
           ],
         ),
       ),
