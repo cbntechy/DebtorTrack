@@ -1,7 +1,7 @@
 import 'package:debtortrack/screens/debtor_list_screen.dart';
 import 'package:flutter/material.dart';
 
-import 'onboarding4_screen.dart';
+import 'onboarding5_screen.dart';
 import 'onboarding_illustration.dart';
 import '../core/theme/app_colors.dart';
 
