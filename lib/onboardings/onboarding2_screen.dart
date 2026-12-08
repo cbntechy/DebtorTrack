@@ -102,11 +102,13 @@ class Onboarding2Screen extends StatelessWidget {
                               flex: 1,
                               child: Container(
                                 margin: EdgeInsets.all(6),
-                               
-                                
+
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: Colors.white, width: 1),
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 1,
+                                  ),
                                   color: backgroundColor,
                                 ),
                                 child: ListTile(
@@ -134,32 +136,35 @@ class Onboarding2Screen extends StatelessWidget {
                               flex: 1,
                               child: Container(
                                 margin: EdgeInsets.all(6),
-                                
+
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: Colors.white, width: 1),
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 1,
+                                  ),
                                   color: cardColor,
                                 ),
                                 child: ListTile(
-                                leading: Icon(
-                                  Icons.email_outlined,
-                                  color: Colors.white,
-                                  size: 24,
-                                ),
-                                title: Text(
-                                  'Email',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelLarge
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                  leading: Icon(
+                                    Icons.email_outlined,
+                                    color: Colors.white,
+                                    size: 24,
+                                  ),
+                                  title: Text(
+                                    'Email',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
                                 ),
                               ),
                             ),
-                            )
                           ],
                         ),
                       ],
@@ -174,7 +179,7 @@ class Onboarding2Screen extends StatelessWidget {
                 padding: const EdgeInsets.all(10.0),
                 child: Text(
                   'Record debts in seconds',
-                  style: ThemeData.light().textTheme.titleLarge?.copyWith(
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: backgroundColor,
                     fontSize: 34,
                     fontWeight: FontWeight.w800,
@@ -188,7 +193,7 @@ class Onboarding2Screen extends StatelessWidget {
 
               Text(
                 'Add a customer\'s name, amount owed, due date, and preferred remainder channel',
-                style: ThemeData.light().textTheme.labelLarge?.copyWith(
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: cardColor,
                   fontSize: 18,
                   height: 1.5,
@@ -199,6 +204,7 @@ class Onboarding2Screen extends StatelessWidget {
               const SizedBox(height: 30),
 
               const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
@@ -209,6 +215,8 @@ class Onboarding2Screen extends StatelessWidget {
                   SizedBox(width: 10),
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
+                   SizedBox(width: 10),
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                 ],
               ),

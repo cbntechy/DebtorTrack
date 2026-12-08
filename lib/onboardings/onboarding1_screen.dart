@@ -107,9 +107,9 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
                       ),
                       title: Text(
                         "Maya's Bakery",
-                        style: ThemeData.light().textTheme.displayLarge?.copyWith(
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: backgroundColor,
-                          fontSize: 20,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,),
                       ),
                       subtitle: Text("Paid \$45.00 just now"),
@@ -124,7 +124,7 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
                 padding: const EdgeInsets.all(10.0),
                 child: Text(
                   'Get paid without the stress',
-                  style: ThemeData.light().textTheme.titleLarge?.copyWith(
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: backgroundColor,
                     fontSize: 34,
                     fontWeight: FontWeight.w800,
@@ -138,7 +138,7 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
 
               Text(
                 'DebtorTrack helps you keep every customer debt organized in one simple place',
-                style: ThemeData.light().textTheme.labelLarge?.copyWith(
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: cardColor,
                   fontSize: 18,
                   height: 1.5,
@@ -149,6 +149,7 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
               const SizedBox(height: 30),
 
               const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _PageIndicator(isActive: true, accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
@@ -156,6 +157,8 @@ class _Onboarding1ScreenState extends State<Onboarding1Screen> {
                   SizedBox(width: 10),
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
+                   SizedBox(width: 10),
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                 ],
               ),

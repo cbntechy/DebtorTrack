@@ -4,8 +4,8 @@ import 'onboarding_illustration.dart';
 import '../core/theme/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class Onboarding4Screen extends StatelessWidget {
-  const Onboarding4Screen({super.key});
+class Onboarding5Screen extends StatelessWidget {
+  const Onboarding5Screen({super.key});
 
 Future<void> _finishOnboarding(BuildContext context) async {
   final prefs = await SharedPreferences.getInstance();
