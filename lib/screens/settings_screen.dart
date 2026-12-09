@@ -397,7 +397,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
                                 color: Color(0xFF20172E),
-                                fontSize: 16,
+                                fontSize: 14,
                               ),
                         ),
                         onTap: () => _checkBackup(context),
@@ -587,6 +587,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ?.copyWith(fontSize: 10),
                         textAlign: TextAlign.center,
                       ),
+
+                     
                     ],
                   ),
                 ),

@@ -64,9 +64,8 @@ class _BackupScreenState extends State<BackupScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message), backgroundColor: backgroundColor, behavior: SnackBarBehavior.floating,));
   }
 
   Future<void> _backupNow() async {
@@ -154,9 +153,12 @@ class _BackupScreenState extends State<BackupScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFCFAFF),
       appBar: AppBar(
-        backgroundColor: brandPurple,
+        backgroundColor: backgroundColor,
         foregroundColor: Colors.white,
-        title: const Text('Cloud backup'),
+        title: Text(
+          'Cloud Backup',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: titleLargeText)
+        ),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -168,10 +170,7 @@ class _BackupScreenState extends State<BackupScreen> {
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  email,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text(email, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 24),
 
                 Card(
@@ -180,11 +179,14 @@ class _BackupScreenState extends State<BackupScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.cloud_outlined, size: 34),
+                        ClipRRect(
+                          child: Image.asset("assets/images/backup.png"),
+                        ),
                         const SizedBox(height: 12),
                         Text(
                           _lastBackupLabel(),
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         const Text(
@@ -199,9 +201,23 @@ class _BackupScreenState extends State<BackupScreen> {
 
                 FilledButton.icon(
                   onPressed: _isProcessing ? null : _backupNow,
-                  icon: const Icon(Icons.cloud_upload_outlined),
+                  style: FilledButton.styleFrom(
+    backgroundColor: backgroundColor,
+    foregroundColor: titleLargeText,
+    minimumSize: const Size(double.infinity, 52),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    ),
+  ),
+                  icon: const Icon(
+                    Icons.cloud_upload_outlined,
+                    color: titleLargeText,
+                    size: 24,
+                  ),
                   label: Text(
                     _isProcessing ? 'Please wait...' : 'Back up now',
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(fontSize: 16, fontWeight: FontWeight.w800, color: titleLargeText),
                   ),
                 ),
 
@@ -209,8 +225,16 @@ class _BackupScreenState extends State<BackupScreen> {
 
                 OutlinedButton.icon(
                   onPressed: _isProcessing ? null : _restoreBackup,
-                  icon: const Icon(Icons.cloud_download_outlined),
-                  label: const Text('Restore backup'),
+                  icon: const Icon(
+                    Icons.cloud_download_outlined,
+                    color: Color(0xFF20172E),
+                    size: 24,
+                  ),
+                  label: Text(
+                    'Restore backup',
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(fontSize: 16, fontWeight: FontWeight.w800),
+                  ),
                 ),
               ],
             ),
