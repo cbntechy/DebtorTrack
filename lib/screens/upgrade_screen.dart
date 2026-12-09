@@ -43,20 +43,16 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
 
   Future<void> _purchasePro() async {
     final lifetimePackage = _lifetimePackage;
-
     if (lifetimePackage == null) {
       return;
     }
-
     setState(() {
       _isPurchasing = true;
     });
-
     try {
       final result = await Purchases.purchase(
         PurchaseParams.package(lifetimePackage),
       );
-
       final hasPro = result.customerInfo.entitlements.active.containsKey(
         'debtortrack_pro',
       );

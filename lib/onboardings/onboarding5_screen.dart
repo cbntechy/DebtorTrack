@@ -1,7 +1,6 @@
 import 'package:debtortrack/screens/debtor_list_screen.dart';
 import 'package:flutter/material.dart';
 
-import 'onboarding_illustration.dart';
 import '../core/theme/app_colors.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -60,7 +59,7 @@ class Onboarding5Screen extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(10),
                     child: Text(
-                      'Remind customers with confidence',
+                      'Your business records, always ready',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: backgroundColor,
                         fontSize: 34,
@@ -74,7 +73,7 @@ class Onboarding5Screen extends StatelessWidget {
                   const SizedBox(height: 8),
 
                   Text(
-                    'Choose WhatsApp or email, select a message template, and send a polite reminder.',
+                    'Track purchase history, save notes, back up your list, and unlock more with Pro.',
                     style: Theme.of(context).textTheme.labelLarge
                         ?.copyWith(color: cardColor, fontSize: 18, height: 1.5),
                     textAlign: TextAlign.center,
@@ -94,7 +93,10 @@ class Onboarding5Screen extends StatelessWidget {
                   SizedBox(width: 10),
                   _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
-                  _PageIndicator(isActive: true, accentColor: Color(0xFF4D2C8D)),
+                  _PageIndicator(
+                    isActive: true,
+                    accentColor: Color(0xFF4D2C8D),
+                  ),
                 ],
               ),
 
