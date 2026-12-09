@@ -1,80 +1,100 @@
 import 'package:debtortrack/screens/debtor_list_screen.dart';
 import 'package:flutter/material.dart';
+
 import 'onboarding_illustration.dart';
 import '../core/theme/app_colors.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Onboarding5Screen extends StatelessWidget {
   const Onboarding5Screen({super.key});
 
-Future<void> _finishOnboarding(BuildContext context) async {
-  final prefs = await SharedPreferences.getInstance();
+  Future<void> _finishOnboarding(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
 
-  await prefs.setBool('onboardingComplete', true);
+    await prefs.setBool('onboardingComplete', true);
 
-  if (!context.mounted) return;
+    if (!context.mounted) return;
 
-  Navigator.pushAndRemoveUntil(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const DebtorListScreen(),
-    ),
-    (route) => false,
-  );
-}
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const DebtorListScreen()),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: backgroundColor,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              const Spacer(),
-
-              const Center(
-                child: OnboardingIllustration(
-                  type: OnboardingIllustrationType.calendar,
-                ),
-              ),
-
-              const Spacer(),
-
-               Text(
-                'Your\'re all set',
-                style: ThemeData.light().textTheme.titleLarge?.copyWith(
-                  color: Colors.white,
-                  fontSize: 34,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-               Text(
-                'Start adding debtors and let DebtorTrack help you stay on top of every payment.',
-                style: ThemeData.light().textTheme.labelLarge?.copyWith(
-                  color: mutedTextColor,
+              Text(
+                'DebtorTrack',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: cardColor,
                   fontSize: 18,
-                  height: 1.5,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
 
+              const Spacer(),
+
+              Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset(
+                    'assets/images/onboardingscreen2.jpg',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+
+              const Spacer(),
+
+              Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Text(
+                      'Remind customers with confidence',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: backgroundColor,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        height: 1.15,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    'Choose WhatsApp or email, select a message template, and send a polite reminder.',
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(color: cardColor, fontSize: 18, height: 1.5),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
               const SizedBox(height: 36),
 
               const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _PageIndicator(),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
-                  _PageIndicator(),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
-                  _PageIndicator(),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
                   SizedBox(width: 10),
-                  _PageIndicator(isActive: true),
+                  _PageIndicator(accentColor: Color(0xFF4D2C8D)),
+                  SizedBox(width: 10),
+                  _PageIndicator(isActive: true, accentColor: Color(0xFF4D2C8D)),
                 ],
               ),
 
@@ -89,19 +109,19 @@ Future<void> _finishOnboarding(BuildContext context) async {
                     _finishOnboarding(context);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: backgroundColor,
+                    backgroundColor: backgroundColor,
+                    foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  child:  Text(
+                  child: Text(
                     'Get Started',
-                    style: ThemeData.light().textTheme.labelLarge?.copyWith(
-                      color: backgroundColor,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -116,8 +136,9 @@ Future<void> _finishOnboarding(BuildContext context) async {
 
 class _PageIndicator extends StatelessWidget {
   final bool isActive;
+  final Color accentColor;
 
-  const _PageIndicator({this.isActive = false});
+  const _PageIndicator({this.isActive = false, required this.accentColor});
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +146,7 @@ class _PageIndicator extends StatelessWidget {
       width: isActive ? 40 : 14,
       height: 14,
       decoration: BoxDecoration(
-        color: isActive ? Colors.white : const Color(0xFF827292),
+        color: isActive ? accentPurple : const Color(0xFF827292),
         borderRadius: BorderRadius.circular(20),
       ),
     );
