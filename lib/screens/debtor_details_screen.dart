@@ -12,6 +12,7 @@ import '../core/theme/app_colors.dart';
 import 'package:debtortrack/screens/upgrade_screen.dart';
 import 'package:debtortrack/core/services/template_service.dart';
 import 'package:debtortrack/core/utilities/date_formatter.dart';
+import 'package:debtortrack/screens/message_templates_screen.dart';
 
 // This tells the list screen what happened when the details screen closed.
 enum DebtorDetailsAction { updated, deleted }
@@ -434,11 +435,19 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                           const SizedBox(height: 4),
 
                           TextButton.icon(
-                            onPressed: () {
-                              Navigator.push(
+                            onPressed: () async {
+                              final unlocked = await Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const UpgradeScreen(),
+                                  builder: (context) => UpgradeScreen(),
+                                ),
+                              );
+                              if (unlocked != true || !context.mounted) return;
+
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => MessageTemplatesScreen(),
                                 ),
                               );
                             },
@@ -530,7 +539,7 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                               ),
                             ),
                           ),
-                         
+                          // The Adjustment Button
                         ],
                       ),
                       const SizedBox(height: 36),
