@@ -6,9 +6,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:debtortrack/models/purchase_entry.dart';
 import 'package:debtortrack/screens/add_purchase_screen.dart';
 import 'package:debtortrack/models/message_template.dart';
+
 import '../core/theme/app_colors.dart';
+
 import 'package:debtortrack/screens/upgrade_screen.dart';
 import 'package:debtortrack/core/services/template_service.dart';
+import 'package:debtortrack/core/utilities/date_formatter.dart';
 
 // This tells the list screen what happened when the details screen closed.
 enum DebtorDetailsAction { updated, deleted }
@@ -47,22 +50,21 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
   String? _selectedTemplateId;
 
   Future<void> _loadTemplates() async {
-  final templates = await _templateService.loadTemplates();
-  final defaultTemplateId = await _templateService.loadDefaultTemplateId();
+    final templates = await _templateService.loadTemplates();
+    final defaultTemplateId = await _templateService.loadDefaultTemplateId();
 
-  if (!mounted) return;
+    if (!mounted) return;
 
-  final selectedTemplateId = templates.any(
-    (template) => template.id == defaultTemplateId,
-  )
-      ? defaultTemplateId
-      : templates.first.id;
+    final selectedTemplateId =
+        templates.any((template) => template.id == defaultTemplateId)
+        ? defaultTemplateId
+        : templates.first.id;
 
-  setState(() {
-    _templates = templates;
-    _selectedTemplateId = selectedTemplateId;
-  });
-}
+    setState(() {
+      _templates = templates;
+      _selectedTemplateId = selectedTemplateId;
+    });
+  }
 
   @override
   void initState() {
@@ -84,32 +86,28 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
   }
 
   String _reminderBody() {
-  final formattedAmount = formatMoniCurrency(
-    widget.debtor.amount,
-    currencyCode: widget.currencyCode,
-  );
+    final formattedAmount = formatMoniCurrency(
+      widget.debtor.amount,
+      currencyCode: widget.currencyCode,
+    );
 
-  final formattedDueDate = widget.debtor.dueDate
-      .toLocal()
-      .toIso8601String()
-      .split('T')
-      .first;
+    final formattedDueDate = formatLongDate(widget.debtor.dueDate);
 
-  if (_templates.isEmpty) {
-    return 'Hello ${widget.debtor.name}, your payment of '
-        '$formattedAmount is due on $formattedDueDate.';
+    if (_templates.isEmpty) {
+      return 'Hello ${widget.debtor.name}, your payment of '
+          '$formattedAmount is due on $formattedDueDate.';
+    }
+
+    final selectedTemplate = _templates.firstWhere(
+      (template) => template.id == _selectedTemplateId,
+      orElse: () => _templates.first,
+    );
+
+    return selectedTemplate.body
+        .replaceAll('{name}', widget.debtor.name)
+        .replaceAll('{amount}', formattedAmount)
+        .replaceAll('{dueDate}', formattedDueDate);
   }
-
-  final selectedTemplate = _templates.firstWhere(
-    (template) => template.id == _selectedTemplateId,
-    orElse: () => _templates.first,
-  );
-
-  return selectedTemplate.body
-      .replaceAll('{name}', widget.debtor.name)
-      .replaceAll('{amount}', formattedAmount)
-      .replaceAll('{dueDate}', formattedDueDate);
-}
 
   Future<void> _sendReminder(BuildContext context) async {
     if (widget.debtor.preferredChannel == ReminderChannel.email) {
@@ -337,7 +335,7 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
               flex: 8,
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+                padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
                 decoration: const BoxDecoration(
                   color: Color(0xFFFCFAFF),
                   borderRadius: BorderRadius.vertical(top: Radius.circular(36)),
@@ -459,6 +457,9 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                                   ? null
                                   : () {
                                       widget.debtor.isPaid = true;
+                                      widget.debtor.paidAt = DateTime.now();
+
+                                      if (!context.mounted) return;
                                       Navigator.pop(
                                         context,
                                         DebtorDetailsResult.updated(
@@ -529,6 +530,7 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                               ),
                             ),
                           ),
+                         
                         ],
                       ),
                       const SizedBox(height: 36),
@@ -581,11 +583,7 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                         )
                       else
                         ...widget.debtor.purchaseHistory.map((entry) {
-                          final purchaseDate = entry.purchaseDate
-                              .toLocal()
-                              .toIso8601String()
-                              .split('T')
-                              .first;
+                          final purchaseDate = widget.debtor.getTimelineLabel();
 
                           return ListTile(
                             contentPadding: EdgeInsets.zero,

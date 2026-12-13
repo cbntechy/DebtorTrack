@@ -17,6 +17,7 @@ import 'package:debtortrack/core/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:debtortrack/screens/bulk_reminder_queue_screen.dart';
 import 'package:debtortrack/core/services/template_service.dart';
+import 'package:debtortrack/core/utilities/date_formatter.dart';
 
 class DebtorListScreen extends StatefulWidget {
   const DebtorListScreen({super.key});
@@ -314,11 +315,6 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
               text: const Color(0xFF4D2C8D),
             ),
           };
-          final dueDate = debtor.dueDate
-              .toLocal()
-              .toIso8601String()
-              .split('T')
-              .first;
 
           return Card(
             margin: const EdgeInsets.only(bottom: 12),
@@ -431,10 +427,12 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Text(
-                            'Due: $dueDate',
-                            style: const TextStyle(color: Color(0xFF716580)),
-                          ),
+                          // No duedate when the user has paid
+                          if (!debtor.isPaid)
+                            Text(
+                              debtor.getTimelineLabel(),
+                              style: const TextStyle(color: Color(0xFF716580)),
+                            ),
                         ],
                       ),
                     ),

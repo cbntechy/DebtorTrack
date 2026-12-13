@@ -14,6 +14,7 @@ class DebtorModel {
   final String note;
   bool isPaid;
   final List<PurchaseEntry> purchaseHistory;
+  DateTime? paidAt;
 
   DebtorModel({
     required this.name,
@@ -26,6 +27,7 @@ class DebtorModel {
     String? note,
     String? id,
     required this.isPaid,
+    this.paidAt,
     List<PurchaseEntry>? purchaseHistory,
   }) : notificationId =
            notificationId ??
@@ -39,6 +41,7 @@ class DebtorModel {
     final today = DateTime(now.year, now.month, now.day);
     final due = DateTime(dueDate.year, dueDate.month, dueDate.day);
 
+
     if (isPaid == true) {
       return 'Paid';
     }
@@ -50,6 +53,47 @@ class DebtorModel {
       return 'Upcoming';
     }
   }
+
+  String getTimelineLabel() {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+
+  if (isPaid) {
+    if (paidAt == null) return 'Paid';
+
+    final paymentDay = DateTime(
+      paidAt!.year,
+      paidAt!.month,
+      paidAt!.day,
+    );
+    final daysSincePayment = today.difference(paymentDay).inDays;
+
+    if (daysSincePayment <= 0) return 'Paid today';
+    if (daysSincePayment == 1) return 'Paid yesterday';
+    if (daysSincePayment < 30) return 'Paid $daysSincePayment days ago';
+
+    final months = daysSincePayment ~/ 30;
+    if (months < 12) {
+      return 'Paid $months ${months == 1 ? 'month' : 'months'} ago';
+    }
+
+    final years = daysSincePayment ~/ 365;
+    return 'Paid $years ${years == 1 ? 'year' : 'years'} ago';
+  }
+
+  final dueDay = DateTime(dueDate.year, dueDate.month, dueDate.day);
+  final daysUntilDue = dueDay.difference(today).inDays;
+
+  if (daysUntilDue < 0) {
+    final daysOverdue = -daysUntilDue;
+    return 'Overdue by $daysOverdue ${daysOverdue == 1 ? 'day' : 'days'}';
+  }
+
+  if (daysUntilDue == 0) return 'Due today';
+  if (daysUntilDue == 1) return 'Due tomorrow';
+
+  return 'Due in $daysUntilDue days';
+}
 
   Map<String, dynamic> toMap() {
     return {
@@ -64,6 +108,7 @@ class DebtorModel {
       'note': note,
       'isPaid': isPaid,
       'purchaseHistory': purchaseHistory.map((entry) => entry.toMap()).toList(),
+      'paidAt': paidAt?.toIso8601String(),
     };
   }
 
@@ -82,6 +127,9 @@ class DebtorModel {
       note: map['note'] as String? ?? '',
       dueDate: DateTime.parse(map['dueDate']),
       isPaid: map['isPaid'] ?? false,
+      paidAt: map['paidAt'] == null
+    ? null
+    : DateTime.tryParse(map['paidAt'] as String),
       purchaseHistory: (map['purchaseHistory'] as List<dynamic>? ?? [])
           .map(
             (entry) =>
