@@ -3,8 +3,9 @@ import 'package:debtortrack/models/debtor_model.dart';
 import 'package:debtortrack/screens/add_debtor.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:debtortrack/models/purchase_entry.dart';
-import 'package:debtortrack/screens/add_purchase_screen.dart';
+
+import 'package:debtortrack/models/balance_adjustment.dart';
+
 import 'package:debtortrack/models/message_template.dart';
 
 import '../core/theme/app_colors.dart';
@@ -13,6 +14,8 @@ import 'package:debtortrack/screens/upgrade_screen.dart';
 import 'package:debtortrack/core/services/template_service.dart';
 import 'package:debtortrack/core/utilities/date_formatter.dart';
 import 'package:debtortrack/screens/message_templates_screen.dart';
+
+import 'package:debtortrack/screens/add_adjustable_screen.dart';
 
 // This tells the list screen what happened when the details screen closed.
 enum DebtorDetailsAction { updated, deleted }
@@ -71,19 +74,6 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
   void initState() {
     super.initState();
     _loadTemplates();
-  }
-
-  Future<void> _addPurchase() async {
-    final purchase = await Navigator.push<PurchaseEntry>(
-      context,
-      MaterialPageRoute(builder: (context) => const AddPurchaseScreen()),
-    );
-
-    if (purchase == null || !mounted) return;
-
-    setState(() {
-      widget.debtor.purchaseHistory.add(purchase);
-    });
   }
 
   String _reminderBody() {
@@ -447,7 +437,8 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                               await Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => MessageTemplatesScreen(),
+                                  builder: (context) =>
+                                      MessageTemplatesScreen(),
                                 ),
                               );
                             },
@@ -539,10 +530,46 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                               ),
                             ),
                           ),
-                          // The Adjustment Button
                         ],
                       ),
-                      const SizedBox(height: 36),
+                      SizedBox(height: 16),
+                      // The Adjustment Button
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: accentPurple,
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size(double.infinity, 48),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          onPressed: () async {
+                                await Navigator.push<BalanceAdjustment>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => AddAdjustableScreen(
+                                      currentBalance: widget.debtor.amount,
+                                      debtorName: widget.debtor.name,
+                                    ),
+                                  ),
+                                );
+                          },
+                          child: Text(
+                            'Adjust Balance',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: titleLargeText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
                       Text(
                         'Notes',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -565,52 +592,6 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
                       ),
 
                       const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Text(
-                            'PURCHASE HISTORY',
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(
-                                  color: accentPurple,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                          const Spacer(),
-                          TextButton.icon(
-                            onPressed: _addPurchase,
-                            icon: const Icon(Icons.add),
-                            label: const Text('Add purchase'),
-                          ),
-                        ],
-                      ),
-
-                      if (widget.debtor.purchaseHistory.isEmpty)
-                        const Text(
-                          'No purchases recorded yet.',
-                          style: TextStyle(color: Color(0xFF716580)),
-                        )
-                      else
-                        ...widget.debtor.purchaseHistory.map((entry) {
-                          final purchaseDate = widget.debtor.getTimelineLabel();
-
-                          return ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: const Icon(
-                              Icons.receipt_long_outlined,
-                              color: accentPurple,
-                            ),
-                            title: Text(entry.description),
-                            trailing: Text(
-                              purchaseDate,
-                              style: Theme.of(context).textTheme.labelLarge
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w100,
-                                    color: Colors.black,
-                                  ),
-                            ),
-                          );
-                        }),
                     ],
                   ),
                 ),

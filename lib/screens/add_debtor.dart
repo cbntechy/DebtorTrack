@@ -301,7 +301,6 @@ class _AddDebtorScreenState extends State<AddDebtorScreen> {
                         email: _emailController.text.trim(),
                         preferredChannel: _preferredChannel,
                         note: _noteController.text.trim(),
-                        purchaseHistory: widget.existingDebtor?.purchaseHistory,
                         dueDate: _selectedDueDate!,
                         paidAt: _isPaid
                             ? widget.existingDebtor?.paidAt ?? DateTime.now()
