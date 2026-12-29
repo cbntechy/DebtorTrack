@@ -10,7 +10,7 @@ class DebtorModel {
   final ReminderChannel preferredChannel;
   final int notificationId;
   final String id;
-  final DateTime dueDate;
+  DateTime dueDate;
   final String note;
   bool isPaid;
   DateTime? paidAt;

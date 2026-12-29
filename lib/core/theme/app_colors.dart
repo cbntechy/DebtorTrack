@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 const brandPurple = Color(0xFF2B1950);
@@ -18,15 +19,10 @@ final ColorScheme appColorScheme = ColorScheme(
   onPrimary: titleLargeText,
   secondary: accentPurple,
   onSecondary: titleLargeText,
-  tertiary: cardColor,
-  onTertiary: titleLargeText,
   error: const Color(0xFFBA1A1A),
   onError: titleLargeText,
   surface: const Color(0xFFFEF7FF),
   onSurface: const Color(0xFF20172E),
-  surfaceContainerLowest: titleLargeText,
-  outline: const Color(0xFF7A7580),
-  outlineVariant: const Color(0xFFCBC4D0),
 );
 
 final ThemeData light = ThemeData(

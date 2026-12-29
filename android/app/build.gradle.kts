@@ -25,7 +25,7 @@ android {
         }
     } 
     namespace = "com.learntobuild.debtortrack"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

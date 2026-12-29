@@ -6,12 +6,20 @@ class BalanceAdjustment {
   final String note;
   final DateTime date;
   final double balanceAfter;
-  final  double amount;
+  final double amount;
+  final DateTime? dueDateAfter;
 
+  BalanceAdjustment({
+    String? id,
+    required this.type,
+    required this.note,
+    required this.date,
+    required this.balanceAfter,
+    required this.amount,
+    this.dueDateAfter,
+  }) : id = id ?? DateTime.now().microsecondsSinceEpoch.toString();
 
-  BalanceAdjustment({String? id, required this.type, required this.note, required this.date, required this.balanceAfter, required this.amount}): id = id ?? DateTime.now().microsecondsSinceEpoch.toString();
-
-   Map<String, dynamic> toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'id': id,
       'type': type.name,
@@ -19,6 +27,7 @@ class BalanceAdjustment {
       'note': note,
       'date': date.toIso8601String(),
       'balanceAfter': balanceAfter,
+      'dueDateAfter': dueDateAfter?.toIso8601String(),
     };
   }
 
@@ -33,7 +42,9 @@ class BalanceAdjustment {
       note: map['note'] as String? ?? '',
       date: DateTime.parse(map['date'] as String),
       balanceAfter: (map['balanceAfter'] as num).toDouble(),
+      dueDateAfter: map['dueDateAfter'] == null
+    ? null
+    : DateTime.tryParse(map['dueDateAfter'] as String),
     );
   }
 }
-

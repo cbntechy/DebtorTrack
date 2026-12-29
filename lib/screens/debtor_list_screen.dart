@@ -197,6 +197,19 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
   String get _formattedTotalOutstanding =>
       formatMoniCurrency(_totalOutstanding, currencyCode: selectedCode);
 
+  Future<void> _openSettings() async {
+    final restored = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (context) => const SettingsScreen()),
+    );
+
+    if (restored == true) {
+      await _loadDebtors();
+    }
+
+    await _loadTargetCurrency();
+  }
+
   double _rawAmount(DebtorModel debtor) => debtor.amount;
 
   String _formattedDebtorAmount(DebtorModel debtor) =>
@@ -292,7 +305,7 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
       );
     } else {
       return ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 100),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
         itemCount: _filteredDebtors.length,
         itemBuilder: (context, index) {
           final debtor = _filteredDebtors[index];
@@ -484,18 +497,23 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final unpaidCount = getunpaidDebtorCount();
+
     return Scaffold(
-      backgroundColor: brandPurple,
+      backgroundColor: const Color(0xFFFCFAFF),
       appBar: AppBar(
         backgroundColor: brandPurple,
         foregroundColor: Colors.white,
         elevation: 0,
+        automaticallyImplyLeading: false,
         title: Text(
           _isSelecting
               ? '${_selectedDebtorIds.length} selected'
               : 'DebtorTrack',
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
         ),
         actions: [
           if (_isSelecting)
@@ -507,21 +525,8 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
           else
             IconButton(
               icon: const Icon(Icons.settings_outlined),
-              color: const Color(0xFFFCFAFF),
-              onPressed: () async {
-                final restored = await Navigator.push<bool>(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SettingsScreen(),
-                  ),
-                );
-
-                if (restored == true) {
-                  await _loadDebtors();
-                }
-
-                await _loadTargetCurrency(); // Reload the target currency after returning from settings
-              },
+              tooltip: 'Settings',
+              onPressed: _openSettings,
             ),
         ],
       ),
@@ -529,34 +534,118 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              4,
+              16,
+              4,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Total outstanding',
-                  style: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(color: mutedTextColor, fontSize: 16),
-                ),
-                const SizedBox(height: 6),
-
-                // Converts the outstanding amount to String
-                Text(
-                  _formattedTotalOutstanding,
-                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    color: Colors.white,
-                    fontSize: 34,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
                 Container(
+                  width: double.infinity,
+                  constraints: const BoxConstraints(minHeight: 170),
+                  padding: const EdgeInsets.fromLTRB(18, 30, 18, 30),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    shape: BoxShape.rectangle,
+                    color: brandPurple,
+                    borderRadius: BorderRadius.circular(16),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        'TOTAL OUTSTANDING',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: labelLargeText,
+                          letterSpacing: 0.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _formattedTotalOutstanding,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      const SizedBox(height: 12),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accentPurple,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            '$unpaidCount active',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
+                                ?.copyWith(color: labelLargeText),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (!EntitlementService.instance.isPro) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.stars_rounded,
+                        size: 16,
+                        color: accentPurple,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '${unpaidCount.clamp(0, 5)} of 5 free unpaid debtors',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: accentPurple,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      SizedBox(
+                        width: 52,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: LinearProgressIndicator(
+                            minHeight: 4,
+                            value: (unpaidCount.clamp(0, 5) / 5).toDouble(),
+                            backgroundColor: const Color(0xFFE9DDF8),
+                            valueColor: const AlwaysStoppedAnimation<Color>(
+                              accentPurple,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 10),
+                Container(
+                  height: 50,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFFEDE5F4)),
+                  ),
                   child: TextField(
-                    style: TextStyle(color: Colors.black),
+                    style: const TextStyle(color: Color(0xFF20172E)),
                     onChanged: (value) {
                       setState(() {
                         _searchQuery = value;
@@ -566,22 +655,14 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
                       FocusScope.of(context).unfocus();
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search debtors',
-                      prefixIcon: Image.asset(
-                        'assets/icons/icons8-search-user-100.png',
-                        height: 30,
+                      hintText: 'Search debtors by name...',
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        size: 19,
+                        color: bodyMediumText,
                       ),
-
-                      fillColor: Colors.white,
-                      filled: true,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Colors.white),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Colors.white),
-                      ),
+                      border: InputBorder.none,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                   ),
                 ),

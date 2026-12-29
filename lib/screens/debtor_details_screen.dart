@@ -251,353 +251,375 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
     };
 
     return Scaffold(
-      backgroundColor: brandPurple,
+      backgroundColor: const Color(0xFFFCFAFF),
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              flex: 4,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.arrow_back),
+                    color: Colors.black,
+                    tooltip: 'Back',
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    onPressed: () => _editDebtor(context),
+                    icon: const Icon(Icons.edit_outlined),
+                    color: Colors.black,
+                    tooltip: 'Edit debtor',
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    onPressed: () => _deleteDebtor(context),
+                    icon: const Icon(Icons.delete_outline),
+                    color: Colors.black,
+                    tooltip: 'Delete debtor',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+                decoration: BoxDecoration(
+                  color: brandPurple,
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.arrow_back),
-                          color: Colors.white,
-                          tooltip: 'Back',
-                        ),
-                        const Spacer(),
-                        IconButton(
-                          onPressed: () => _editDebtor(context),
-                          icon: const Icon(Icons.edit_outlined),
-                          color: Colors.white,
-                          tooltip: 'Edit debtor',
-                        ),
-                        const Spacer(),
-                        IconButton(
-                          onPressed: () => _deleteDebtor(context),
-                          icon: Icon(Icons.delete_outline),
-                          color: Colors.white,
-                          tooltip: 'Delete debtor',
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
                     CircleAvatar(
                       radius: 42,
-                      backgroundColor: Color(0xFF594575),
+                      backgroundColor: accentPurple,
                       child: Text(
                         initial,
-                        style: ThemeData.light().textTheme.titleLarge?.copyWith(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 12),
                     Text(
                       widget.debtor.name,
-                      style: ThemeData.light().textTheme.titleLarge?.copyWith(
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 28,
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       preferredContact.isEmpty
-                          ? 'No ${widget.debtor.preferredChannel == ReminderChannel.email ? 'email address' : 'WhatsApp number'}'
+                          ? 'No contact information'
                           : preferredContact,
-                      style: ThemeData.light().textTheme.labelMedium?.copyWith(
-                        color: mutedTextColor,
-                        fontSize: 16,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      formatMoniCurrency(
+                        widget.debtor.amount,
+                        currencyCode: widget.currencyCode,
+                      ),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusBackground,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        status,
+                        style: TextStyle(
+                          color: statusColor,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-            Expanded(
-              flex: 8,
-              child: Container(
-                width: double.infinity,
-                padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFFCFAFF),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(36)),
-                ),
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: statusBackground,
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Amount owed',
-                              style: ThemeData.light().textTheme.labelLarge
-                                  ?.copyWith(
-                                    color: statusColor,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                            SizedBox(height: 12),
+              const SizedBox(height: 20),
 
-                            Text(
-                              formatMoniCurrency(
-                                widget.debtor.amount,
-                                currencyCode: widget.currencyCode,
-                              ),
-                              style: const TextStyle(
-                                color: Color(0xFF24202A),
-                                fontSize: 38,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: 10),
-                            Text(
-                              status,
-                              style: TextStyle(
-                                color: statusColor,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
+              // Reminder Template
+              // Reminder Template
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Reminder message',
+                    style: ThemeData.light().textTheme.labelMedium?.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: mutedTextColor,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  DropdownButtonFormField<String>(
+                    initialValue: _selectedTemplateId,
+                    isExpanded: true,
+                    hint: const Text('Loading templates...'),
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      const SizedBox(height: 20),
+                    ),
+                    items: _templates.map((template) {
+                      return DropdownMenuItem<String>(
+                        value: template.id,
+                        child: Text(template.name),
+                      );
+                    }).toList(),
+                    onChanged: (templateId) {
+                      if (templateId == null) return;
 
-                      // Reminder Template
-                      // Reminder Template
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Reminder message',
-                            style: ThemeData.light().textTheme.labelMedium
-                                ?.copyWith(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
-                                  color: mutedTextColor,
-                                ),
-                          ),
-                          const SizedBox(height: 10),
+                      setState(() {
+                        _selectedTemplateId = templateId;
+                      });
+                    },
+                  ),
 
-                          DropdownButtonFormField<String>(
-                            initialValue: _selectedTemplateId,
-                            isExpanded: true,
-                            hint: const Text('Loading templates...'),
-                            decoration: InputDecoration(
-                              filled: true,
-                              fillColor: Colors.white,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            items: _templates.map((template) {
-                              return DropdownMenuItem<String>(
-                                value: template.id,
-                                child: Text(template.name),
-                              );
-                            }).toList(),
-                            onChanged: (templateId) {
-                              if (templateId == null) return;
+                  const SizedBox(height: 4),
 
-                              setState(() {
-                                _selectedTemplateId = templateId;
-                              });
-                            },
-                          ),
+                  TextButton.icon(
+                    onPressed: () async {
+                      final unlocked = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => UpgradeScreen(),
+                        ),
+                      );
+                      if (unlocked != true || !context.mounted) return;
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => MessageTemplatesScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Write my own template · Pro'),
+                  ),
+                ],
+              ),
 
-                          const SizedBox(height: 4),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: widget.debtor.isPaid
+                          ? null
+                          : () {
+                            widget.debtor.amount = 0;
+                              widget.debtor.isPaid = true;
+                              widget.debtor.paidAt = DateTime.now();
 
-                          TextButton.icon(
-                            onPressed: () async {
-                              final unlocked = await Navigator.push(
+                              if (!context.mounted) return;
+                              Navigator.pop(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (context) => UpgradeScreen(),
-                                ),
-                              );
-                              if (unlocked != true || !context.mounted) return;
-
-                              await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      MessageTemplatesScreen(),
-                                ),
+                                DebtorDetailsResult.updated(widget.debtor),
                               );
                             },
-                            icon: const Icon(Icons.add),
-                            label: const Text('Write my own template · Pro'),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 20),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton.icon(
-                              onPressed: widget.debtor.isPaid
-                                  ? null
-                                  : () {
-                                      widget.debtor.isPaid = true;
-                                      widget.debtor.paidAt = DateTime.now();
-
-                                      if (!context.mounted) return;
-                                      Navigator.pop(
-                                        context,
-                                        DebtorDetailsResult.updated(
-                                          widget.debtor,
-                                        ),
-                                      );
-                                    },
-                              icon: const Icon(Icons.check),
-                              label: Text(
-                                widget.debtor.isPaid ? 'Paid' : 'Mark as paid',
-                                style: ThemeData.light().textTheme.labelLarge
-                                    ?.copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white,
-                                    ),
-                              ),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFF20A66D),
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 17,
-                                ),
-                                textStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: widget.debtor.isPaid
-                                  ? null
-                                  : () => _sendReminder(context),
-                              icon: Icon(
-                                widget.debtor.preferredChannel ==
-                                        ReminderChannel.email
-                                    ? Icons.email_outlined
-                                    : Icons.chat_outlined,
-                              ),
-                              label: Text(
-                                widget.debtor.preferredChannel ==
-                                        ReminderChannel.email
-                                    ? 'Email'
-                                    : 'WhatsApp',
-                                style: ThemeData.light().textTheme.labelLarge
-                                    ?.copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                      color: accentPurple,
-                                    ),
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: accentPurple,
-                                side: const BorderSide(
-                                  color: accentPurple,
-                                  width: 1.5,
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 17,
-                                ),
-                                textStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 16),
-                      // The Adjustment Button
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: accentPurple,
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size(double.infinity, 48),
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          onPressed: () async {
-                                await Navigator.push<BalanceAdjustment>(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => AddAdjustableScreen(
-                                      currentBalance: widget.debtor.amount,
-                                      debtorName: widget.debtor.name,
-                                    ),
-                                  ),
-                                );
-                          },
-                          child: Text(
-                            'Adjust Balance',
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(
-                                  color: titleLargeText,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                          ),
+                      icon: const Icon(Icons.check),
+                      label: Text(
+                        widget.debtor.isPaid ? 'Paid' : 'Mark as paid',
+                        style: ThemeData.light().textTheme.labelLarge?.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 24),
-
-                      Text(
-                        'Notes',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF20A66D),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 17),
+                        textStyle: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: widget.debtor.isPaid
+                          ? null
+                          : () => _sendReminder(context),
+                      icon: Icon(
+                        widget.debtor.preferredChannel == ReminderChannel.email
+                            ? Icons.email_outlined
+                            : Icons.chat_outlined,
+                      ),
+                      label: Text(
+                        widget.debtor.preferredChannel == ReminderChannel.email
+                            ? 'Email'
+                            : 'WhatsApp',
+                        style: ThemeData.light().textTheme.labelLarge?.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
                           color: accentPurple,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        widget.debtor.note.isEmpty
-                            ? 'No notes added.'
-                            : widget.debtor.note,
-                        style: const TextStyle(
-                          color: Color(0xFF24202A),
-                          height: 1.5,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: accentPurple,
+                        side: const BorderSide(color: accentPurple, width: 1.5),
+                        padding: const EdgeInsets.symmetric(vertical: 17),
+                        textStyle: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
                         ),
                       ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16),
+              // The Adjustment Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: accentPurple,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(double.infinity, 48),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  onPressed: () async {
+                    final adjustment = await Navigator.push<BalanceAdjustment>(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AddAdjustableScreen(
+                          currentBalance: widget.debtor.amount,
+                          debtorName: widget.debtor.name,
+                          wasPaid: widget.debtor.isPaid,
+                        ),
+                      ),
+                    );
 
-                      const SizedBox(height: 8),
-                    ],
+                    if (adjustment == null || !context.mounted) return;
+
+                    widget.debtor.amount = adjustment.balanceAfter;
+                    widget.debtor.adjustmentHistory.add(adjustment);
+
+                    // Maintaining the dueDate when its not null.
+                    if (adjustment.dueDateAfter != null) {
+                      widget.debtor.dueDate = adjustment.dueDateAfter!;
+                    }
+
+                    if (adjustment.balanceAfter <= 0) {
+                      widget.debtor.amount = 0;
+                      widget.debtor.isPaid = true;
+                      widget.debtor.paidAt = DateTime.now();
+                    } else {
+                      widget.debtor.isPaid = false;
+                      widget.debtor.paidAt = null;
+                    }
+
+                    Navigator.pop(
+                      context,
+                      DebtorDetailsResult.updated(widget.debtor),
+                    );
+                  },
+                  child: Text(
+                    'Adjust Balance',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: titleLargeText,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 24),
+
+              Text(
+                'Notes',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: accentPurple,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              Text(
+                widget.debtor.note.isEmpty
+                    ? 'No notes added.'
+                    : widget.debtor.note,
+                style: const TextStyle(color: Color(0xFF24202A), height: 1.5),
+              ),
+
+              const SizedBox(height: 24),
+
+              Text(
+                'Balance history',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: accentPurple,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              if (widget.debtor.adjustmentHistory.isEmpty)
+                const Text('No balance adjustments yet.')
+              else
+                ...widget.debtor.adjustmentHistory.reversed.map((adjustment) {
+                  final isPayment =
+                      adjustment.type == BalanceAdjustmentType.paymentReceived;
+
+                  final title = adjustment.note.trim().isEmpty
+                      ? (isPayment ? 'Payment received' : 'Debt added')
+                      : adjustment.note;
+
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(title),
+                    subtitle: Text(
+                      '${MaterialLocalizations.of(context).formatMediumDate(adjustment.date)}'
+                      ' • Balance: ${adjustment.balanceAfter.toStringAsFixed(2)}',
+                    ),
+                    trailing: Text(
+                      '${isPayment ? '-' : '+'}${adjustment.amount.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        color: isPayment ? Colors.green : Colors.red,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  );
+                }),
+            ],
+          ),
         ),
       ),
     );
