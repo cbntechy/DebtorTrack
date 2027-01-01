@@ -1,4 +1,5 @@
 import 'package:debtortrack/models/message_template.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:flutter/material.dart';
 
 class TemplateEditorScreen extends StatefulWidget {
@@ -64,7 +65,9 @@ class _TemplateEditorScreenState extends State<TemplateEditorScreen> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(
+            16,
+          ).copyWith(bottom: BottomPadding.of(context, minimum: 16)),
           children: [
             TextFormField(
               controller: _nameController,

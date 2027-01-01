@@ -1,4 +1,5 @@
 import 'package:debtortrack/screens/debtor_list_screen.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:flutter/material.dart';
 
 import 'onboarding4_screen.dart';
@@ -13,6 +14,8 @@ class Onboarding3Screen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
+        top: true,
+        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
             // Adapt the image to the available screen height.
@@ -25,6 +28,7 @@ class Onboarding3Screen extends StatelessWidget {
             final horizontalPadding = constraints.maxWidth < 360 ? 20.0 : 28.0;
 
             return SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: BottomPadding.of(context)),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(

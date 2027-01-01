@@ -1,4 +1,5 @@
 import 'package:debtortrack/screens/debtor_list_screen.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +18,8 @@ class _Onboarding4ScreenState extends State<Onboarding4Screen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
+        top: true,
+        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
             final imageHeight = (constraints.maxHeight * 0.28).clamp(
@@ -27,6 +30,7 @@ class _Onboarding4ScreenState extends State<Onboarding4Screen> {
             final horizontalPadding = constraints.maxWidth < 360 ? 20.0 : 28.0;
 
             return SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: BottomPadding.of(context)),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(

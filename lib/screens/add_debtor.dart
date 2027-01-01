@@ -1,4 +1,5 @@
 import 'package:debtortrack/models/debtor_model.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:flutter/material.dart';
 import 'package:debtortrack/core/theme/app_colors.dart';
 
@@ -116,7 +117,12 @@ class _AddDebtorScreenState extends State<AddDebtorScreen> {
         elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 32),
+        padding: const EdgeInsets.fromLTRB(
+          24,
+          28,
+          24,
+          32,
+        ).copyWith(bottom: BottomPadding.of(context, minimum: 32)),
         child: Form(
           key: _formKey,
           child: Column(

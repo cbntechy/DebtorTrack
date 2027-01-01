@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:debtortrack/core/theme/app_colors.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:debtortrack/core/services/entitlement_service.dart';
@@ -146,6 +147,7 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: BottomPadding.of(context)),
           child: Column(
             children: [
               Align(

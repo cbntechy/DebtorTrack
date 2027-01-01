@@ -1,4 +1,5 @@
 import 'package:debtortrack/core/services/template_service.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:debtortrack/core/theme/app_colors.dart';
 import 'package:debtortrack/models/message_template.dart';
 import 'package:flutter/material.dart';
@@ -189,7 +190,9 @@ class _MessageTemplatesScreenState extends State<MessageTemplatesScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(
+                16,
+              ).copyWith(bottom: BottomPadding.of(context, minimum: 16)),
               children: [
                 Text(
                   'Default reminder',

@@ -1,4 +1,5 @@
 import 'package:debtortrack/core/services/backup_service.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:debtortrack/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -163,7 +164,9 @@ class _BackupScreenState extends State<BackupScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(
+                20,
+              ).copyWith(bottom: BottomPadding.of(context, minimum: 20)),
               children: [
                 Text(
                   'Signed in as',

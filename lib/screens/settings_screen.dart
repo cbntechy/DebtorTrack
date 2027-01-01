@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:debtortrack/core/theme/app_colors.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -159,6 +160,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [],
       ),
       body: SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: BottomPadding.of(context)),
         child: Material(
           color: titleLargeText,
           borderRadius: BorderRadius.circular(20),

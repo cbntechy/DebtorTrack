@@ -1,4 +1,5 @@
 import 'package:debtortrack/core/utilities/saved_currency_code.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:flutter/material.dart';
 
 import 'add_debtor.dart';
@@ -305,7 +306,12 @@ class _DebtorListScreenState extends State<DebtorListScreen> {
       );
     } else {
       return ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+        padding: const EdgeInsets.fromLTRB(
+          16,
+          4,
+          16,
+          100,
+        ).copyWith(bottom: BottomPadding.of(context, minimum: 100)),
         itemCount: _filteredDebtors.length,
         itemBuilder: (context, index) {
           final debtor = _filteredDebtors[index];

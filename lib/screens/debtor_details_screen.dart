@@ -1,4 +1,5 @@
 import 'package:debtortrack/core/utilities/format_moni_currency.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:debtortrack/models/debtor_model.dart';
 import 'package:debtortrack/screens/add_debtor.dart';
 import 'package:flutter/material.dart';
@@ -253,8 +254,15 @@ class _DebtorDetailsScreenState extends State<DebtorDetailsScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFCFAFF),
       body: SafeArea(
+        top: true,
+        bottom: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
+          padding: const EdgeInsets.fromLTRB(
+            14,
+            8,
+            14,
+            24,
+          ).copyWith(bottom: BottomPadding.of(context, minimum: 24)),
           child: Column(
             children: [
               Row(

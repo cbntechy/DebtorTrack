@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:debtortrack/core/widgets/bottom_padding.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:debtortrack/core/services/entitlement_service.dart';
@@ -86,21 +87,21 @@ class _AuthScreenState extends State<AuthScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Cloud backup')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: FilledButton.icon(
-              onPressed: _isLoading ? null : _continueWithGoogle,
-              icon: const Icon(Icons.g_mobiledata),
-              label: _isLoading
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Continue with Google'),
-            ),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(
+            24,
+          ).copyWith(bottom: BottomPadding.of(context, minimum: 24)),
+          child: FilledButton.icon(
+            onPressed: _isLoading ? null : _continueWithGoogle,
+            icon: const Icon(Icons.g_mobiledata),
+            label: _isLoading
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Continue with Google'),
           ),
         ),
       ),
